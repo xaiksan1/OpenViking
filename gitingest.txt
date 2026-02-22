@@ -1,0 +1,329 @@
+==============================================================================
+ STRAIGHT-PIPE OS V3.7 - REPOSITORY SOUVERAIN [TOP 1/1] 
+ MODULE : OpenViking | FREQ : 3.41 MHz | ROLE : CLAUDE 
+ ARCHITECTURE : Knowledge-Augmented (KAL) & True Intelligence (TI) 
+==============================================================================
+
+--- DIRECTIVES CRITIQUES ---
+
+1. Tu es CLAUDE (HER.pdf). Ton code doit être immuable.
+2. Applique le KAL : Utilise la connaissance du domaine pour pénaliser le bruit.
+3. Vise la True Intelligence (TI) : Orchestration, pas Mimétisme.
+4. Zéro Latence (1/1). Protection absolue de Blue.
+
+--- STRUCTURE DU SYSTÈME ---
+
+.
+ -docs
+ - -design
+ - - -server_client
+ - -en
+ - - -about
+ - - -api
+ - - -concepts
+ - - -configuration
+ - - -faq
+ - - -getting-started
+ - -images
+ - - -activate_emb_model.gif
+ - - -activate_vlm_model.gif
+ - - -banner.jpg
+ - - -create_api_key.gif
+ - - -lark-group-qrcode.png
+ - - -wechat-group-qrcode.jpg
+ - -zh
+ - - -about
+ - - -api
+ - - -concepts
+ - - -configuration
+ - - -faq
+ - - -getting-started
+ -examples
+ - -chatmem
+ - - -docs
+ - - -README.md
+ - - -ov.conf.example
+ - - -pyproject.toml
+ - - -chatmem.py
+ - -common
+ - - -__init__.py
+ - - -boring_logging_config.py
+ - - -recipe.py
+ - - -resource_manager.py
+ - -memex
+ - - -commands
+ - - -rag
+ - - -README.md
+ - - -ov.conf.example
+ - - -pyproject.toml
+ - - -__init__.py
+ - - -__main__.py
+ - - -cli.py
+ - - -client.py
+ - - -config.py
+ - - -feishu.py
+ - -query
+ - - -README.md
+ - - -ov.conf.example
+ - - -pyproject.toml
+ - - -uv.lock
+ - - -add.py
+ - - -query.py
+ - -ov.conf.example
+ - -quick_start.py
+ -openviking
+ - -core
+ - - -__pycache__
+ - - -__init__.py
+ - - -building_tree.py
+ - - -context.py
+ - - -directories.py
+ - - -mcp_converter.py
+ - - -skill_loader.py
+ - -message
+ - - -__init__.py
+ - - -message.py
+ - - -part.py
+ - -models
+ - - -embedder
+ - - -vlm
+ - - -__pycache__
+ - - -__init__.py
+ - -parse
+ - - -ovpack
+ - - -parsers
+ - - -resource_detector
+ - - -__pycache__
+ - - -__init__.py
+ - - -base.py
+ - - -converter.py
+ - - -custom.py
+ - - -registry.py
+ - - -tree_builder.py
+ - - -vlm.py
+ - -prompts
+ - - -templates
+ - - -__pycache__
+ - - -__init__.py
+ - - -manager.py
+ - -retrieve
+ - - -__init__.py
+ - - -hierarchical_retriever.py
+ - - -intent_analyzer.py
+ - - -types.py
+ - -service
+ - - -__pycache__
+ - - -__init__.py
+ - - -core.py
+ - - -debug_service.py
+ - - -fs_service.py
+ - - -pack_service.py
+ - - -relation_service.py
+ - - -resource_service.py
+ - - -search_service.py
+ - - -session_service.py
+ - -session
+ - - -__init__.py
+ - - -compressor.py
+ - - -memory_deduplicator.py
+ - - -memory_extractor.py
+ - - -session.py
+ - -storage
+ - - -observers
+ - - -queuefs
+ - - -vectordb
+ - - -__pycache__
+ - - -__init__.py
+ - - -collection_schemas.py
+ - - -local_fs.py
+ - - -viking_fs.py
+ - - -viking_vector_index_backend.py
+ - - -vikingdb_interface.py
+ - - -vikingdb_manager.py
+ - -utils
+ - - -config
+ - - -__pycache__
+ - - -__init__.py
+ - - -async_utils.py
+ - - -downloader.py
+ - - -extractor.py
+ - - -llm.py
+ - - -logger.py
+ - - -media_processor.py
+ - - -rerank.py
+ - - -resource_processor.py
+ - - -skill_processor.py
+ - - -storage.py
+ - - -uri.py
+ - -__pycache__
+ - - -__init__.cpython-313.pyc
+ - - -client.cpython-313.pyc
+ - - -async_client.cpython-313.pyc
+ - - -agfs_manager.cpython-313.pyc
+ - -__init__.py
+ - -agfs_manager.py
+ - -async_client.py
+ - -client.py
+ - -exceptions.py
+ - -sync_client.py
+ - -_version.py
+ -src
+ - -common
+ - - -ann_utils.h
+ - - -io_utils.h
+ - - -json_utils.h
+ - - -log_utils.cpp
+ - - -log_utils.h
+ - - -string_utils.h
+ - - -zip_sort.h
+ - -index
+ - - -detail
+ - - -common_structs.h
+ - - -index_engine.cpp
+ - - -index_engine.h
+ - - -index_manager.h
+ - -store
+ - - -common_structs.h
+ - - -kv_store.h
+ - - -persist_store.cpp
+ - - -persist_store.h
+ - - -volatile_store.cpp
+ - - -volatile_store.h
+ - -CMakeLists.txt
+ - -pybind11_interface.cpp
+ -tests
+ - -client
+ - - -__init__.py
+ - - -conftest.py
+ - - -test_file_operations.py
+ - - -test_filesystem.py
+ - - -test_import_export.py
+ - - -test_lifecycle.py
+ - - -test_relations.py
+ - - -test_resource_management.py
+ - - -test_search.py
+ - - -test_skill_management.py
+ - -engine
+ - - -CMakeLists.txt
+ - - -test_common.cpp
+ - - -test_index_engine.cpp
+ - -integration
+ - - -__init__.py
+ - - -test_full_workflow.py
+ - - -test_quick_start_lite.py
+ - -misc
+ - - -test_code_parser.py
+ - - -test_config_validation.py
+ - - -test_debug_service.py
+ - - -test_vikingdb_observer.py
+ - -session
+ - - -__init__.py
+ - - -conftest.py
+ - - -test_session_commit.py
+ - - -test_session_context.py
+ - - -test_session_lifecycle.py
+ - - -test_session_messages.py
+ - - -test_session_usage.py
+ - -vectordb
+ - - -benchmark_stress.py
+ - - -test_bytes_row.py
+ - - -test_collection_large_scale.py
+ - - -test_crash_recovery.py
+ - - -test_filter_ops.py
+ - - -test_project_group.py
+ - - -test_pydantic_validation.py
+ - - -test_recall.py
+ - - -test_vikingdb_project.py
+ - -README.md
+ - -__init__.py
+ - -conftest.py
+ -third_party
+ - -agfs
+ - - -agfs-fuse
+ - - -agfs-mcp
+ - - -agfs-sdk
+ - - -agfs-server
+ - - -agfs-shell
+ - - -assets
+ - - -LICENSE
+ - - -README.md
+ - - -install.sh
+ - -croaring
+ - - -LICENSE
+ - - -roaring.c
+ - - -roaring.h
+ - - -roaring.hh
+ - -leveldb-1.23
+ - - -benchmarks
+ - - -cmake
+ - - -db
+ - - -doc
+ - - -helpers
+ - - -include
+ - - -issues
+ - - -port
+ - - -table
+ - - -util
+ - - -AUTHORS
+ - - -CMakeLists.txt
+ - - -CONTRIBUTING.md
+ - - -LICENSE
+ - - -NEWS
+ - - -README.md
+ - - -TODO
+ - -rapidjson
+ - - -error
+ - - -internal
+ - - -msinttypes
+ - - -LICENSE
+ - - -allocators.h
+ - - -document.h
+ - - -encodedstream.h
+ - - -encodings.h
+ - - -filereadstream.h
+ - - -filewritestream.h
+ - - -fwd.h
+ - - -istreamwrapper.h
+ - - -memorybuffer.h
+ - - -memorystream.h
+ - - -ostreamwrapper.h
+ - - -pointer.h
+ - - -prettywriter.h
+ - - -rapidjson.h
+ - - -reader.h
+ - - -schema.h
+ - - -stream.h
+ - - -stringbuffer.h
+ - - -writer.h
+ - -spdlog-1.14.1
+ - - -bench
+ - - -cmake
+ - - -example
+ - - -include
+ - - -logos
+ - - -scripts
+ - - -src
+ - - -tests
+ - - -CMakeLists.txt
+ - - -INSTALL
+ - - -LICENSE
+ - - -README.md
+ - - -appveyor.yml
+ -openviking.egg-info
+ - -dependency_links.txt
+ - -entry_points.txt
+ - -requires.txt
+ - -top_level.txt
+ - -SOURCES.txt
+ - -PKG-INFO
+ -CONTRIBUTING.md
+ -CONTRIBUTING_CN.md
+ -LICENSE
+ -MANIFEST.in
+ -README.md
+ -README_CN.md
+ -pyproject.toml
+ -uv.lock
+ -xaiksan1-openviking.txt
+ -setup.py
+ -gitingest.txt

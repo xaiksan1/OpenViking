@@ -33,67 +33,9 @@ class CMakeBuildExtension(build_ext):
             os.chmod(str(dst), 0o755)
 
     def build_agfs(self):
-        """Build AGFS server from source."""
-        # Paths
-        binary_name = "agfs-server.exe" if sys.platform == "win32" else "agfs-server"
-        agfs_server_dir = Path("third_party/agfs/agfs-server").resolve()
-
-        # Target in source tree (for development/install)
-        agfs_bin_dir = Path("openviking/bin").resolve()
-        agfs_target_binary = agfs_bin_dir / binary_name
-
-        # 1. Try to build from source
-        if agfs_server_dir.exists() and shutil.which("go"):
-            print("Building AGFS server from source...")
-            import subprocess
-
-            try:
-                build_args = (
-                    ["go", "build", "-o", f"build/{binary_name}", "cmd/server/main.go"]
-                    if sys.platform == "win32"
-                    else ["make", "build"]
-                )
-
-                subprocess.run(
-                    build_args,
-                    cwd=str(agfs_server_dir),
-                    check=True,
-                    stdout=subprocess.PIPE,
-                    stderr=subprocess.PIPE,
-                )
-
-                agfs_built_binary = agfs_server_dir / "build" / binary_name
-                if agfs_built_binary.exists():
-                    self._copy_binary(agfs_built_binary, agfs_target_binary)
-                    print("[OK] AGFS server built successfully from source")
-                else:
-                    raise FileNotFoundError(
-                        f"Build succeeded but binary not found at {agfs_built_binary}"
-                    )
-            except (subprocess.CalledProcessError, Exception) as e:
-                error_msg = f"Failed to build AGFS from source: {e}"
-                if isinstance(e, subprocess.CalledProcessError):
-                    if e.stdout:
-                        error_msg += (
-                            f"\nBuild stdout:\n{e.stdout.decode('utf-8', errors='replace')}"
-                        )
-                    if e.stderr:
-                        error_msg += (
-                            f"\nBuild stderr:\n{e.stderr.decode('utf-8', errors='replace')}"
-                        )
-                raise RuntimeError(error_msg)
-        else:
-            if not agfs_server_dir.exists():
-                raise FileNotFoundError(f"AGFS source directory not found at {agfs_server_dir}")
-            else:
-                raise RuntimeError("Go compiler not found. Please install Go to build AGFS server.")
-
-        # 2. Ensure AGFS binary is copied to the build directory (where wheel is packaged from)
-        if self.build_lib:
-            agfs_bin_dir_build = Path(self.build_lib) / "openviking/bin"
-            dst = agfs_bin_dir_build / binary_name
-            if agfs_target_binary.exists():
-                self._copy_binary(agfs_target_binary, dst)
+        """Build AGFS server from source (Skipped for manual install)."""
+        print("Skipping AGFS build from source...")
+        return
 
     def build_extension(self, ext):
         """Build a single C++ extension module using CMake."""
